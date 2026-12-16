@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archipiélago ICO</title>
+<meta name="claude:search" content="Juego de práctica en español para el examen de licenciatura de Ingeniería Comercial. Navegas un mapa de seis islas, una por área, respondes preguntas de opción múltiple con explicación y enfrentas a un jefe por isla con un caso de varias partes. Incluye un faro de contrarreloj con ejercicios de VAN, TIR, CAPM, WACC, cuotas y CAE con datos al azar. Tipo trivia o quiz de estudio con vidas, monedas y estrellas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sea:#1c84ab;--shallow:#7fd3e6;--deep:#136b8e;--foam:#f4fbfd;--sand:#f4dca6;--grass:#4caf6a;--card:#fffaf0;--cink:#1b2830;--soft:#5b6770;--line:#e3d3b1;--ok:#1f8a4c;--bad:#c0392b;--coral:#ff6b4a;--hd:'Fredoka',ui-rounded,'Trebuchet MS',system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--sea:#0b3147;--shallow:#1d6a84;--deep:#08263a;--card:#11293b;--cink:#eef5f7;--soft:#a9bcc6;--line:#28495e;--ok:#62d895;--bad:#ff8f80}}
+:root[data-theme=dark]{color-scheme:dark;--sea:#0b3147;--shallow:#1d6a84;--deep:#08263a;--card:#11293b;--cink:#eef5f7;--soft:#a9bcc6;--line:#28495e;--ok:#62d895;--bad:#ff8f80}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--sea);color:var(--foam);font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:14px max(16px,4vw);background:var(--deep)}
+h1{font:600 clamp(26px,4vw,38px)/1.05 var(--hd);margin:0;letter-spacing:.2px}
+h1 small{display:block;font:400 14px/1.3 system-ui,sans-serif;opacity:.85;margin-top:4px}
+#stats{display:flex;flex-wrap:wrap;gap:14px;font-size:16px}
+#stats>span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px}
+.star{color:#ffd54a}
+.ico{width:20px;height:20px;vertical-align:-4px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:16px max(16px,3vw) 32px}
+.carta{display:block;width:100%;height:auto;border-radius:18px}
+.ola{fill:none;stroke:rgba(255,255,255,.35);stroke-width:3;stroke-linecap:round}
+.ruta{fill:none;stroke:rgba(255,255,255,.5);stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round}
+.isla{cursor:pointer;transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.isla:hover,.isla:focus-visible{transform:translateY(-6px)}
+.isla:focus{outline:none}.isla:focus-visible path:first-child{stroke:#fff;stroke-width:4}
+.lbl{font:600 25px var(--hd);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:var(--deep);stroke-width:7px;stroke-linejoin:round}
+.est-s{font-size:24px;fill:#ffd54a}.est-s .off{fill:rgba(255,255,255,.28)}.est .off{color:var(--line);opacity:.9}
+.est{color:#e0a800;letter-spacing:1px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:16px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;background:var(--card);color:var(--cink);border-radius:14px;padding:14px 16px;border-left:8px solid var(--c);min-height:44px}
+.card:hover{transform:translateY(-2px)}.card:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cn{font:600 20px/1.15 var(--hd)}.ca{color:var(--soft);font-size:14.5px}.cm{font-size:14px}
+.tesoro{background:#ffd54a;color:#3b2a00;padding:12px 16px;border-radius:12px;font-weight:600;margin:16px 0 0}
+.juego{max-width:760px;margin:0 auto}
+.barra{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.barra h2{font:600 clamp(22px,3.5vw,30px)/1.1 var(--hd);margin:0;flex:1}
+.vidas{display:inline-flex;gap:4px}.vidas .ico{width:26px;height:26px}
+.prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hp{flex:1 1 200px;height:14px;background:rgba(0,0,0,.25);border-radius:99px;overflow:hidden}
+.hp span{display:block;height:100%;background:var(--coral);border-radius:99px;transition:width .4s}
+.hp.av span{background:#ffd54a}
+.pl{font-size:15px;opacity:.95}
+.marc span{background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px}
+.caso{background:rgba(0,0,0,.22);border-left:6px solid var(--c);padding:10px 14px;border-radius:10px;margin-bottom:12px;font-size:15.5px}
+.caso b{font-family:var(--hd);font-weight:600;font-size:17px;margin-right:4px}
+.preg{background:var(--card);color:var(--cink);border-radius:18px;padding:clamp(16px,3vw,26px);border-top:8px solid var(--c);box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.pt{font-size:clamp(17px,2.2vw,19px);font-weight:600;margin:0 0 14px;line-height:1.4}
+.kick{margin:0 0 4px;color:var(--soft);font-size:15px}
+.jn{font:600 clamp(28px,5vw,42px)/1.05 var(--hd);margin:0 0 10px}
+.ops{display:grid;gap:10px}
+.op{display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;font-size:16px;color:inherit;background:transparent;border:2px solid var(--line);border-radius:12px;padding:11px 14px;min-height:52px;cursor:pointer}
+.op:hover:not(:disabled){border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.op:focus-visible,.bt:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.op:disabled{cursor:default}
+.lt{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 15px var(--hd);background:var(--c);color:#1b2830}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.op.ok .lt{background:var(--ok);color:#fff}
+.op.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}.op.bad .lt{background:var(--bad);color:#fff}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;border:2px solid;font-size:15.5px}
+.fb.si{border-color:var(--ok)}.fb.no{border-color:var(--bad)}.fb.si b{color:var(--ok)}.fb.no b{color:var(--bad)}
+.acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.bt{font:600 17px var(--hd);border:0;border-radius:12px;padding:10px 18px;min-height:46px;background:var(--coral);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.bt.sec{background:transparent;color:inherit;border:2px solid currentColor;opacity:.92}
+.bt:disabled{opacity:.4;cursor:not-allowed}
+.barra .bt.sec{color:var(--foam)}
+.tiempo{font:600 26px var(--hd);background:rgba(0,0,0,.25);padding:4px 14px;border-radius:12px;font-variant-numeric:tabular-nums}
+.tiempo.poco{background:var(--coral)}
+.form{background:color-mix(in srgb,var(--c) 12%,transparent);padding:8px 12px;border-radius:10px;font-size:15.5px}
+.resp{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.resp input,select{font:inherit;font-size:17px;padding:10px 12px;min-height:46px;border-radius:12px;border:2px solid var(--line);background:transparent;color:inherit;flex:1 1 180px}
+select{width:100%;margin:4px 0 4px;background:var(--card)}
+.u{color:var(--soft)}
+.msg{color:var(--bad);min-height:1em;margin:8px 0 0}
+.lab{font-weight:600;display:block;margin-top:8px}
+.reglas{padding-left:20px}
+footer{padding:16px max(16px,4vw) 24px;background:var(--deep);font-size:14px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+footer p{margin:0;max-width:70ch;opacity:.9}
+.lnk{all:unset;cursor:pointer;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
+.lnk:focus-visible{outline:2px solid #fff}
+#conf{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#conf[hidden]{display:none}
+#conf .bt{min-height:40px;font-size:15px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Archipiélago ICO<small>Práctica para el examen de licenciatura en Ingeniería Comercial</small></h1><div id="stats"></div></header>
+<main id="app"><p>Cargando el mapa…</p></main>
+<footer><p>Material de estudio no oficial, basado en el banco de preguntas ICO 2025 y redactado para practicar. No es un recurso oficial de la universidad. Tu progreso se guarda solo en este navegador.</p>
+<div><button class="lnk" id="reset">Borrar mi progreso</button><span id="conf" hidden>¿Borrar monedas, estrellas y récord? <button class="bt" id="borrar">Borrar</button><button class="bt sec" id="cancelar">Cancelar</button></span></div></footer>
+<script>
+{
+const ISLAS=[
+{id:'mercado',nombre:'Isla del Mercado',area:'Entorno empresarial',color:'#f2c94c',x:175,y:150,r:92,
+q:[
+{id:'p1',t:'¿Por qué una empresa produce hasta que el ingreso marginal iguala al costo marginal?',o:['Mientras IMg > CMg cada unidad extra suma beneficio; al igualarse, ninguna unidad adicional lo aumenta','Porque ahí el costo total es mínimo','Porque ahí el ingreso total es máximo','Porque ahí el costo medio es mínimo'],e:'El beneficio B(q) = I(q) − C(q) es máximo cuando IMg = CMg. En competencia perfecta IMg = P, así que la regla queda P = CMg.'},
+{id:'p9',t:'El precio de mercado es $50 y el costo marginal es CMg = 10 + 2q. ¿Cuál es la producción óptima?',o:['20 unidades','25 unidades','30 unidades','40 unidades'],e:'P = CMg → 50 = 10 + 2q → q* = 20.'},
+{id:'p6',t:'¿Qué instrumento grava cada unidad producida con un monto igual al daño que causa a terceros?',o:['Un impuesto pigouviano','Un subsidio a la producción','Un precio máximo','Un arancel a las importaciones'],e:'Así la empresa internaliza el costo externo (como el impuesto verde a las emisiones en Chile). Otras vías: normas, permisos transables y asignar derechos de propiedad.'},
+{id:'p11',t:'Una fintech ya cumple las nuevas reglas de protección de datos. ¿Qué oportunidad le abren esas reglas?',o:['Generan confianza y son una barrera de entrada para quienes no pueden cumplir','Eliminan sus costos de cumplimiento','Le permiten usar datos de clientes sin consentimiento','Reducen su necesidad de invertir en ciberseguridad'],e:'La regulación trae riesgos (costos, multas) y también oportunidades: un sello de confianza y protección frente a nuevos competidores.'},
+{id:'p14',t:'¿Por qué los derechos de propiedad claros favorecen la inversión?',o:['El dueño recibe los frutos de su esfuerzo y puede usar el bien como garantía de un crédito','Porque fijan los precios por ley','Porque eliminan la competencia','Porque hacen innecesarios los contratos'],e:'También permiten el intercambio voluntario y reducen externalidades, porque las partes pueden negociar (teorema de Coase).'},
+{id:'p17',t:'Un caladero sin dueño termina sobreexplotado. ¿Por qué?',o:['Cada pescador no paga el costo que impone a los demás al sacar más peces','Porque los peces tienen un precio muy alto','Porque el Estado cobra demasiados impuestos','Porque hay muy pocos pescadores'],e:'Es la tragedia de los comunes. Con cuotas individuales transferibles el costo se internaliza y el recurso se cuida.'},
+{id:'p19',t:'En un mapa de stakeholders, ¿qué se hace con un actor de alta influencia y alto interés, como las comunidades cercanas a un proyecto energético?',o:['Gestionarlo de cerca','Solo mantenerlo informado','Monitorearlo con mínimo esfuerzo','Solo mantenerlo satisfecho'],e:'La matriz poder–interés ordena a quién priorizar. En Chile, la evaluación ambiental y la consulta indígena hacen clave la licencia social para operar.'},
+{id:'p21',t:'Llega una tecnología de riego que sube la productividad de las viñas. ¿Qué le pasa a la frontera de posibilidades de producción (FPP)?',o:['Se desplaza hacia afuera, sobre todo en el eje del vino','Se desplaza hacia adentro','La economía se mueve a lo largo de la misma curva','La curva se vuelve una recta'],e:'Con los mismos recursos se produce más. Si la mejora favorece a un solo bien, la FPP gira hacia afuera en ese eje.'},
+{id:'p22',t:'¿Por qué la FPP suele ser cóncava (curvada hacia afuera)?',o:['Porque el costo de oportunidad es creciente: los recursos no son igual de aptos para ambos bienes','Porque el costo de oportunidad es constante','Porque hay desempleo','Porque la tecnología mejora con el tiempo'],e:'La pendiente de la FPP es el costo de oportunidad. Los puntos bajo la curva son ineficientes y los de afuera, inalcanzables.'},
+{id:'p23',t:'¿Cuál de estos es un fallo de mercado?',o:['Información asimétrica entre quien vende un seguro y quien lo compra','Que el precio suba cuando aumenta la demanda','La competencia perfecta','Que una empresa cierre por tener pérdidas'],e:'Externalidades, bienes públicos, poder de mercado e información asimétrica generan una pérdida irrecuperable de bienestar.'},
+{id:'p25',t:'¿Por qué el mercado ofrece poco alumbrado público?',o:['Es no excluyente y no rival: cada uno espera que otro pague (polizón)','Porque es demasiado caro de producir','Porque nadie lo valora','Porque es un bien rival'],e:'Como el productor no puede cobrar, no tiene incentivo a producirlo. Por eso lo provee el Estado, financiado con impuestos.'},
+{id:'p31',t:'Una financiera tradicional ve entrar fintech ágiles y de bajo costo. ¿Qué tipo de factor del entorno es?',o:['Competitivo','Regulatorio','Tecnológico','Demográfico'],e:'Puede ser amenaza (fuga de clientes, menores márgenes) u oportunidad (alianzas, open finance). Por eso el entorno se vigila en forma permanente.'},
+{id:'p37',t:'Sin precios de mercado, ¿cómo coordina una economía planificada qué y cuánto producir?',o:['Con planes centrales, cuotas de producción y racionamiento','Con precios libres de oferta y demanda','Con subastas competitivas','Con la mano invisible'],e:'Su problema es que el planificador no tiene la información dispersa que los precios resumen, y aparecen escasez y excedentes.'},
+{id:'p38',t:'¿Qué funciones cumplen los precios en un mercado competitivo?',o:['Informan la escasez, incentivan a producir o consumir y asignan los recursos','Solo cubren los costos de las empresas','Los fija la autoridad para cada bien','Solo redistribuyen el ingreso'],e:'Así se coordinan millones de decisiones sin autoridad central, hasta un equilibrio donde, en competencia, P = CMg.'},
+{id:'p42',t:'Un banco cobra 2,99% mensual en un crédito de consumo, sin gastos ni seguros. ¿Cuál es su CAE?',o:['35,88%','42,41%','2,99%','29,90%'],e:'Sin gastos, CAE = tasa mensual × 12 = 2,99% × 12 = 35,88%. (42,41% es la tasa efectiva anual, 1,0299¹² − 1.) Con 1,9% mensual el CAE sería 22,80%.'},
+{id:'p44a',t:'Un depósito rinde 8% nominal y la inflación es 4,5%. ¿Cuál es la tasa real?',o:['3,35%','3,50%','12,86%','4,50%'],e:'Fisher: 1,08 / 1,045 − 1 = 3,35%. Restar (8 − 4,5 = 3,5%) es solo una aproximación.'},
+{id:'p44b',t:'Un banco capta al 5% y coloca al 12%. ¿Qué significa colocar?',o:['Prestar dinero, cobrando la tasa de colocación','Recibir depósitos del público','Pagar impuestos al Fisco','Comprar bonos del Banco Central'],e:'Captar es recibir depósitos; colocar, prestar. La diferencia (7 puntos) es el spread, de donde sale el margen del banco.'},
+{id:'p45',t:'¿Cuándo una asignación de recursos es eficiente en el sentido de Pareto?',o:['Cuando no se puede mejorar a nadie sin empeorar a otro','Cuando todos reciben lo mismo','Cuando el Estado fija los precios','Cuando el PIB crece'],e:'Exige eficiencia en el consumo, en la producción y en la combinación de productos (P = CMg). Eficiencia no es lo mismo que equidad.'}
+],
+jefe:{nombre:'El Prestamista Pirata',caso:'Un estudiante quiere costear una carrera de 10 semestres y tiene $200.000 ahorrados. La matrícula cuesta $1.200.000 por semestre y los libros $140.000 por año. Pedirá un crédito en 6 cuotas mensuales al 2% mensual.',
+p:[
+{t:'¿Cuánto cuesta la carrera completa?',o:['$12.700.000','$13.400.000','$12.000.000','$12.140.000'],e:'10 × 1.200.000 + 5 años × 140.000 = 12.000.000 + 700.000 = $12.700.000.'},
+{t:'¿Cuánto debe pedir de crédito?',o:['$12.500.000','$12.700.000','$12.900.000','$12.300.000'],e:'12.700.000 − 200.000 de ahorros = $12.500.000.'},
+{t:'¿Cuál es la cuota mensual?',o:['$2.231.573','$2.083.333','$2.333.333','$2.500.000'],e:'C = 12.500.000 × 0,02 / (1 − 1,02⁻⁶) = $2.231.573. ($2.083.333 ignora el interés y $2.333.333 usa interés simple.)'},
+{t:'¿Cuánto paga en intereses en total?',o:['$889.436','$1.500.000','$250.000','$0'],e:'6 × 2.231.573 − 12.500.000 = $889.436. ($250.000 es solo el interés del primer mes.)'}
+]}},
+{id:'micro',nombre:'Isla Marginal',area:'Análisis económico intermedio',color:'#f0913a',x:500,y:112,r:78,
+q:[
+{id:'p20',t:'Una sola empresa distribuye agua potable en la ciudad porque, con sus redes, su costo medio sigue bajando a medida que atiende más clientes. ¿Qué tipo de monopolio es?',o:['Monopolio natural','Monopolio discriminador','Monopolio legal por patente','Cartel'],e:'Si las economías de escala hacen que una sola empresa abastezca todo el mercado más barato que varias, es un monopolio natural (agua, electricidad). Por eso se regula su tarifa.'},
+{id:'p33',t:'¿Por qué dos curvas de indiferencia del mismo consumidor no pueden cruzarse?',o:['Porque se violaría la transitividad de las preferencias','Porque la tasa marginal de sustitución es constante','Porque la restricción presupuestaria lo impide','Porque las preferencias no serían convexas'],e:'Si se cruzaran, una canasta sería indiferente a otras dos que no son indiferentes entre sí. Las curvas más alejadas del origen dan más bienestar.'},
+{id:'p34',t:'Una planta lechera es la única compradora de leche en su zona (monopsonio). Frente a un mercado competitivo, ¿qué ocurre?',o:['Compra menos leche y paga un precio menor','Compra más leche y paga un precio menor','Compra menos leche y paga un precio mayor','Compra la misma cantidad, pero más barata'],e:'El monopsonista iguala su costo marginal del factor (que está sobre la oferta) con su valoración. Resultado: menos cantidad, menor precio y pérdida de eficiencia.'},
+{id:'p51',t:'Decir que la utilidad es ordinal significa que…',o:['Cualquier transformación creciente de U representa las mismas preferencias','U mide la satisfacción en unidades comparables entre personas','Si U se duplica, el consumidor es el doble de feliz','U solo es válida si es una función lineal'],e:'Lo que importa es el orden de las canastas, no el número: V = f(U) con f creciente representa las mismas preferencias.'}
+],
+jefe:{nombre:'El Monopolista del Muelle',caso:'Un operador controla el único muelle del pueblo y vende pasajes en lancha a turistas y a residentes.',
+p:[
+{t:'Quiere cobrar distinto a turistas y residentes por el mismo viaje. ¿Qué necesita?',o:['Grupos con elasticidades distintas y que los pasajes no se puedan revender','Costos medios decrecientes en todo el rango de demanda','Una demanda perfectamente elástica','Que el municipio le fije la tarifa'],e:'Discriminar precios exige poder de mercado, distinguir grupos con elasticidades distintas e impedir la reventa.'},
+{t:'Si discrimina, ¿a qué grupo le cobra más?',o:['Al de demanda menos elástica','Al de demanda más elástica','Al grupo más numeroso','A los dos por igual'],e:'Iguala IMg₁ = IMg₂ = CMg: el grupo menos sensible al precio paga más.'},
+{t:'El muelle es un monopolio natural. Si la autoridad lo obliga a cobrar P = CMg, ¿qué pasa?',o:['Tiene pérdidas, porque su CMg está bajo su costo medio','Gana utilidades extraordinarias','Produce menos que sin regulación','Nada, porque CMg y CMe son iguales'],e:'Con costo medio decreciente, CMg < CMe: a ese precio no cubre sus costos. Por eso se suele regular a P = CMe.'},
+{t:'Para que una función de utilidad represente las preferencias de los turistas, esas preferencias deben ser…',o:['Completas, transitivas y continuas','Lineales y crecientes','Iguales para todos los consumidores','Elásticas y convexas'],e:'Completitud, transitividad y continuidad garantizan que exista U. Monotonía y convexidad se suponen además en el análisis habitual.'}
+]}},
+{id:'tiempo',nombre:'Isla del Tiempo',area:'Economía (herramientas de análisis)',color:'#56c2e6',x:828,y:150,r:80,
+q:[
+{id:'p2',t:'Al comparar dos máquinas con vidas útiles distintas, ¿cuál es la principal ventaja del CAUE frente al VAN?',o:['Las compara directamente, sin buscar un horizonte común','No necesita una tasa de descuento','No supone que los proyectos se repitan','Mide la riqueza total creada en pesos de hoy'],e:'El CAUE expresa todo como costo por año, sin llevar los proyectos a un horizonte común (mínimo común múltiplo). Medir la riqueza total es propio del VAN, y el CAUE sí supone repetición.'},
+{id:'p2b',t:'Si se cumplen los mismos supuestos de repetición, ¿qué relación hay entre el CAUE y el VAN?',o:['Dan la misma decisión: el CAUE es el VAN repartido en cuotas anuales equivalentes','Siempre dan decisiones opuestas','El CAUE siempre elige el proyecto más corto','El VAN siempre elige el proyecto más barato'],e:'CAUE = VAN × i(1+i)ⁿ / ((1+i)ⁿ − 1). Es el mismo valor, expresado por año.'},
+{id:'p13',t:'¿Por qué el valor presente es clave para evaluar proyectos?',o:['Lleva flujos de fechas distintas a una misma fecha para poder sumarlos y compararlos','Elimina el riesgo del proyecto','Convierte flujos nominales en reales','Evita tener que elegir una tasa de descuento'],e:'Un peso hoy vale más que uno mañana. VP = F / (1+r)ᵗ incorpora el costo de oportunidad en r, y es la base del VAN, la TIR y el CAUE.'},
+{id:'p27',t:'¿Cuánto vale hoy recibir $10.000 en 5 años, si la tasa de descuento es 8% anual?',o:['$6.805,83','$7.142,86','$14.693,28','$6.000,00'],e:'VP = 10.000 / 1,08⁵ = 10.000 / 1,469328 = $6.805,83. ($7.142,86 descuenta con interés simple y $14.693,28 es un valor futuro.)'}
+],
+jefe:{nombre:'La Guardiana de las Máquinas',caso:'Una empresa elige entre la Máquina A (inversión $10.000.000, operación $2.000.000 al año, vida de 3 años) y la Máquina B ($15.000.000, $1.500.000 al año, 5 años). La tasa es 10% anual.',
+p:[
+{t:'¿Cuál es el CAUE de la Máquina A?',o:['$6.021.148','$5.333.333','$4.021.148','$5.456.962'],e:'10.000.000 × 0,1 / (1 − 1,1⁻³) + 2.000.000 = 4.021.148 + 2.000.000 = $6.021.148. ($5.333.333 ignora el interés.)'},
+{t:'¿Y el CAUE de la Máquina B?',o:['$5.456.962','$4.500.000','$3.956.962','$6.021.148'],e:'15.000.000 × 0,1 / (1 − 1,1⁻⁵) + 1.500.000 = 3.956.962 + 1.500.000 = $5.456.962.'},
+{t:'¿Cuál máquina conviene?',o:['B, porque cuesta $564.186 menos por año, aunque su inversión es mayor','A, porque su inversión es menor','A, porque dura menos años','Da lo mismo: la diferencia es pequeña'],e:'Gana el menor costo anual equivalente: la Máquina B.'},
+{t:'¿Qué supone el CAUE para hacer esta comparación?',o:['Que cada máquina se reemplaza por otra igual al terminar su vida','Que ambas máquinas duran lo mismo','Que la tasa de descuento es cero','Que no hay costos de operación'],e:'El CAUE supone repetición idéntica; así evita buscar un horizonte común de 15 años.'}
+]}},
+{id:'beta',nombre:'Isla Beta',area:'Análisis financiero',color:'#ff6b4a',x:175,y:440,r:86,
+q:[
+{id:'p3',t:'Entre diciembre de 2023 y diciembre de 2024, ¿qué hizo el Banco Central de Chile con la tasa de política monetaria (TPM)?',o:['La bajó de 8,25% a 5,00%','La subió de 5,00% a 8,25%','La mantuvo en 11,25% todo el período','La bajó de 11,25% a 8,25%'],e:'Cerró 2023 en 8,25% y 2024 en 5,00%, lo que abarató el crédito. La inflación de 2024 (4,5%) quedó sobre la meta de 3% y el PIB creció 2,6%. El paso de 11,25% a 8,25% fue durante 2023. Fuentes: Banco Central de Chile e INE.'},
+{id:'p4',t:'Beta 1,5, tasa libre de riesgo 5% y retorno del mercado 12%. ¿Cuál es el costo del capital propio (Ke)?',o:['15,5%','10,5%','23,0%','18,0%'],e:'Ke = 5% + 1,5 × (12% − 5%) = 5% + 10,5% = 15,5%.'},
+{id:'p15',t:'Los bonos del Banco Central rinden 6,8%, el IPSA 12,5% anual y la beta de la empresa es 1,7. ¿Qué rentabilidad exige el inversionista?',o:['16,49%','9,69%','21,25%','12,50%'],e:'Ke = 6,8% + 1,7 × (12,5% − 6,8%) = 6,8% + 9,69% = 16,49%.'},
+{id:'p29',t:'En el CAPM, ¿qué mide la beta de un activo?',o:['Su sensibilidad frente al mercado, es decir, su riesgo sistemático','Su riesgo total, sistemático más propio','La tasa libre de riesgo','El premio por riesgo del mercado'],e:'β = Cov(Ri, Rm) / Var(Rm). Solo mide el riesgo que no se puede diversificar; con β > 1 el activo amplifica los movimientos del mercado.'},
+{id:'p40',t:'Una acción promete un retorno menor que el que exige el CAPM para su beta. ¿Qué implica para el inversionista?',o:['Está sobrevalorada: conviene no comprarla o venderla','Está subvalorada: conviene comprarla','Su beta tiene que ser negativa','Está justo en equilibrio'],e:'Queda bajo la línea del mercado de valores (alfa negativo). Al venderse, su precio baja y su retorno esperado sube hasta volver a la línea.'},
+{id:'p49',t:'¿Por qué el CAPM no paga premio por el riesgo no sistemático?',o:['Porque el inversionista lo elimina diversificando, sin costo','Porque siempre es menor que el sistemático','Porque ya lo cubre la tasa libre de riesgo','Porque se mide con la beta'],e:'El riesgo propio de cada empresa (una huelga, un juicio) desaparece en una cartera diversificada. El mercado solo premia el riesgo sistemático, medido por β.'}
+],
+jefe:{nombre:'El Tiburón del Mercado',caso:'Tu proyecto se parece a tres empresas: X (β = 1,2), Y (β = 0,9) y Z (β = 1,7). La tasa libre de riesgo es 5%, el retorno esperado del mercado 14% y la tasa de la deuda 9%.',
+p:[
+{t:'¿Cuál es el premio por riesgo del mercado?',o:['9%','14%','19%','5%'],e:'Rm − Rf = 14% − 5% = 9%.'},
+{t:'¿Cuál es el Ke de la empresa Z?',o:['20,3%','23,8%','15,3%','28,8%'],e:'5% + 9% × 1,7 = 20,3%.'},
+{t:'Si usas la beta promedio de las tres como beta del proyecto, ¿cuál es su Ke?',o:['16,4%','15,8%','13,1%','20,3%'],e:'β promedio = (1,2 + 0,9 + 1,7) / 3 = 1,2667, y Ke = 5% + 9% × 1,2667 = 16,4%.'},
+{t:'Con 50% deuda al 9%, 50% capital al 16,4% e impuesto de 27%, ¿cuál es el WACC?',o:['11,49%','12,70%','16,40%','9,00%'],e:'WACC = 0,5 × 9% × (1 − 0,27) + 0,5 × 16,4% = 3,29% + 8,20% = 11,49%. (12,70% olvida el ahorro de impuestos de la deuda.)'}
+]}},
+{id:'van',nombre:'Isla VAN',area:'Formulación y evaluación de proyectos',color:'#3fae6a',x:500,y:520,r:96,
+q:[
+{id:'p5',t:'¿Por qué el interés compuesto pesa más en las decisiones de largo plazo?',o:['Porque los intereses también generan intereses y el monto crece en forma exponencial','Porque su tasa siempre es mayor que la del interés simple','Porque elimina el efecto de la inflación','Porque crece en forma lineal, igual que el simple, pero parte más alto'],e:'VF = VP(1+i)ⁿ crece en forma exponencial y el simple, VP(1 + i·n), en forma lineal. A 30 años, $1.000 al 10% llega a $4.000 con simple y a $17.449 con compuesto.'},
+{id:'p12',t:'Un proyecto se financia con deuda y capital propio. ¿Con qué tasa se descuentan sus flujos?',o:['Con el costo promedio ponderado de capital (WACC), con la deuda después de impuestos','Con la tasa de la deuda, porque es la más barata','Con el promedio simple entre la tasa de la deuda y el Ke','Con la tasa libre de riesgo'],e:'WACC = D/V · Kd · (1 − t) + E/V · Ke. Los intereses son deducibles, por eso la deuda entra después de impuestos.'},
+{id:'p18',t:'Inviertes $1.000 a 3 años al 10% anual. ¿Cuánto tienes con interés simple y con compuesto?',o:['Simple $1.300 y compuesto $1.331','Simple $1.331 y compuesto $1.300','Ambos $1.300','Simple $1.300 y compuesto $1.400'],e:'Simple: 1.000 × (1 + 0,1 × 3) = 1.300. Compuesto: 1.000 × 1,1³ = 1.331. Los $31 de diferencia son intereses sobre intereses.'},
+{id:'p28',t:'En la evaluación social de un proyecto, ¿cómo se trata un subsidio del gobierno?',o:['Se excluye, porque es una transferencia: lo que gana el proyecto lo paga el resto de la sociedad','Se suma como beneficio social','Se resta como costo social','Se descuenta a la tasa social de descuento'],e:'Igual que los impuestos y los intereses, el subsidio no crea recursos: solo los cambia de manos. Mejora el VAN privado, no el social.'},
+{id:'p30a',t:'Para descontar un proyecto usas el CAPM con Rf = 4,5%, Rm = 8,5% y β = 1,4. ¿Qué tasa obtienes?',o:['10,1%','11,9%','5,6%','16,4%'],e:'r = 4,5% + 1,4 × (8,5% − 4,5%) = 4,5% + 5,6% = 10,1%.'},
+{id:'p30b',t:'Al comparar leasing y crédito para una maquinaria, el crédito gana por solo $7.637 de VAN. ¿Qué explica esa ventaja?',o:['Con crédito la empresa es dueña de la maquinaria y conserva su valor residual al final','El leasing no se puede descontar como gasto','El crédito no paga intereses','El leasing siempre tiene más riesgo'],e:'El resultado depende de ese supuesto: sin el valor residual de la maquinaria, el VAN del crédito baja a $943.527 y convendría el leasing ($948.140).'},
+{id:'p39',t:'En dos proyectos excluyentes, el VAN elige A y la TIR elige B. ¿Qué criterio debes seguir?',o:['El VAN, porque mide la riqueza creada y reinvierte a la tasa de costo de capital','La TIR, porque no depende de la tasa de descuento','El proyecto con menor inversión','El de menor período de recuperación'],e:'Sus curvas de VAN se cruzan en la tasa de Fisher. La TIR ignora la escala y supone reinvertir a la propia TIR. Ante un conflicto, manda el VAN.'},
+{id:'p41',t:'¿Cómo se relaciona la TRMA con el riesgo del proyecto?',o:['A mayor riesgo, mayor TRMA','A mayor riesgo, menor TRMA','La TRMA es igual a la TIR del proyecto','La TRMA siempre es la tasa libre de riesgo'],e:'TRMA = tasa libre de riesgo + premio por riesgo. Es la rentabilidad mínima exigida: se acepta el proyecto si TIR ≥ TRMA.'},
+{id:'p43',t:'Un proyecto convencional muestra VAN positivo a la TRMA, pero una TIR menor que la TRMA. ¿Qué concluyes?',o:['Hay un error: en un proyecto convencional eso no puede pasar','Se rechaza, porque manda la TIR','Se acepta solo si se recupera rápido','Es normal en proyectos grandes'],e:'El VAN baja al subir la tasa y llega a cero justo en la TIR: si el VAN a la TRMA es positivo, la TIR supera la TRMA. En proyectos no convencionales (varias TIR), manda el VAN.'},
+{id:'p48',t:'¿Cómo incorpora las externalidades el VAN social?',o:['Suma los beneficios externos y resta los costos externos, valorados en dinero','Las ignora, porque no tienen precio de mercado','Las incluye solo si la empresa las paga','Las trata como si fueran impuestos'],e:'Además usa precios sociales, excluye las transferencias y descuenta a la tasa social que fija el Ministerio de Desarrollo Social y Familia.'}
+],
+jefe:{nombre:'El Kraken del Centro Médico',caso:'Un centro médico se evalúa a 4 años. Los pacientes de 2015 a 2024 (N = 1 a 10) se ajustan con la recta Pacientes = 703,53 + 526,12·N. Hay un crédito de $15.000.000 en 36 cuotas mensuales al 13,1% anual (1,0917% mensual) y la tasa de descuento es 15%.',
+p:[
+{t:'¿Cuántos pacientes proyecta la recta para el primer año del proyecto (N = 11)?',o:['6.491','6.123','6.735','7.017'],e:'703,53 + 526,12 × 11 = 6.490,85 ≈ 6.491. (6.123 es el último dato real y 7.017 corresponde a N = 12.)'},
+{t:'¿Cuál es la cuota mensual del crédito?',o:['$506.132','$416.667','$580.417','$163.750'],e:'C = 15.000.000 × 0,010917 / (1 − 1,010917⁻³⁶) = $506.132. ($416.667 ignora el interés y $163.750 es solo el interés del primer mes.)'},
+{t:'Con crédito, el VAN es $55.464.532 y la TIR 56,8%. ¿Qué decides?',o:['Invertir: el VAN es positivo y la TIR supera con creces el 15% exigido','No invertir: una TIR tan alta no puede ser real','No invertir: el año 1 tiene flujo negativo','Invertir solo si la TIR baja del 15%'],e:'VAN > 0 y TIR > tasa exigida: el proyecto crea valor. Ojo con el año 1 negativo y con lo sensible que es al valor residual.'},
+{t:'Hoy los insumos cuestan $6.000 por paciente. ¿Hasta qué costo el VAN no se vuelve negativo?',o:['$9.307','$6.000','$15.000','$7.500'],e:'Con insumos a $9.307 por paciente el VAN llega a cero; sobre ese valor, el proyecto destruye valor. Hay un margen de 55%.'},
+{t:'Sin crédito el VAN baja a $53.852.909. ¿Por qué el crédito sube el VAN?',o:['Su costo después de impuestos (cerca de 11,1%) es menor que el 15% exigido y los intereses ahorran impuestos','Porque elimina el riesgo del proyecto','Porque los intereses no son un costo','Porque aumenta los ingresos por consulta'],e:'Endeudarse a una tasa menor que la exigencia del accionista suma valor: $1.611.624 en este caso.'}
+]}},
+{id:'estrategia',nombre:'Isla Estrategia',area:'Administración avanzada',color:'#9b8cf2',x:828,y:440,r:84,
+q:[
+{id:'p7',t:'¿Qué ventaja tiene una estructura divisional frente a una funcional?',o:['Foco en cada mercado o producto, con responsables claros de sus resultados','Evita duplicar recursos entre áreas','Logra la máxima especialización técnica','Tiene un menor costo de estructura'],e:'La divisional responde rápido a mercados distintos, pero duplica áreas. La funcional aprovecha la especialización y las economías de escala, con riesgo de silos.'},
+{id:'p8',t:'¿Cuál es un objetivo estratégico bien planteado (SMART) para una PYME?',o:['Aumentar 25% las ventas anuales en dos años, abriendo un canal de venta online','Ser la mejor panadería de la región','Vender más que el año pasado','Mejorar la atención con más esfuerzo del equipo'],e:'Es específico, medible (25%), alcanzable, relevante y con plazo (2 años). Los demás no se pueden medir o no tienen plazo.'},
+{id:'p32',t:'¿Qué herramienta ayuda a alinear la planificación operativa con la estratégica?',o:['El Balanced Scorecard, con objetivos e indicadores desplegados en cada área','La matriz poder–interés de stakeholders','La curva de indiferencia','El teorema de Coase'],e:'También sirven los OKR en cascada, un presupuesto alineado a la estrategia, planes de acción y tableros de KPI con revisión periódica.'},
+{id:'p46',t:'En un organigrama alto, con muchos niveles jerárquicos, la comunicación…',o:['Viaja más lento y puede distorsionarse, aunque hay más control','Es más rápida y directa','Deja de ser vertical','Elimina los silos entre áreas'],e:'Las estructuras planas comunican rápido y dan autonomía; las altas dan control, pero filtran y demoran la información.'},
+{id:'p47',t:'Una empresa de software revisa la entrada de competidores con IA y la presión de precios con PESTEL y las cinco fuerzas de Porter. ¿En qué etapa de la planificación estratégica está?',o:['Análisis externo','Análisis interno','Control y ajuste','Misión y visión'],e:'El análisis externo detecta oportunidades y amenazas. El interno (cadena de valor, VRIO) revisa fortalezas y debilidades.'},
+{id:'p50a',t:'¿Cuál es la finalidad de la función de control en una empresa?',o:['Comparar el desempeño real con lo planificado, detectar desvíos y corregirlos','Definir la misión y la visión','Asignar tareas y armar la estructura','Motivar y liderar a los equipos'],e:'Sin control, una empresa no sabe si su estrategia funciona ni dónde falla. El control retroalimenta la planificación.'},
+{id:'p50b',t:'Una empresa de logística quiere medir qué porcentaje de sus despachos llega dentro del plazo. ¿Qué indicador usa?',o:['Entregas a tiempo: despachos en plazo / despachos totales × 100','Tiempo promedio de entrega','Rotación de personal','Margen operacional'],e:'Junto con el tiempo promedio de entrega y la satisfacción del cliente, medido por ruta y sucursal, permite comparar y mejorar (ciclo PHVA).'}
+],
+jefe:{nombre:'El Capitán del Cuadro de Mando',caso:'Una empresa tecnológica tiene 12% de participación de mercado, 78% de satisfacción de clientes, 48 horas de respuesta técnica y 18% de rotación del personal especializado. Su objetivo es subir 30% su participación en tres años. Arma su Balanced Scorecard.',
+p:[
+{t:'¿Cuál es la meta de participación de mercado?',o:['15,6%','42%','36%','13,2%'],e:'Subir 30% sobre 12% es 12% × 1,3 = 15,6%. No son 30 puntos más.'},
+{t:'¿En qué perspectiva va la rotación del personal especializado?',o:['Aprendizaje y crecimiento','Procesos internos','Clientes','Financiera'],e:'Retener y capacitar a las personas es la base del mapa estratégico.'},
+{t:'¿Y el tiempo de respuesta técnica (meta: de 48 a 12 horas)?',o:['Procesos internos','Clientes','Financiera','Aprendizaje y crecimiento'],e:'Mide la eficiencia de un proceso propio; su efecto se ve después en la satisfacción de los clientes.'},
+{t:'¿Cuál es la cadena causa-efecto del Balanced Scorecard?',o:['Aprendizaje → procesos → clientes → financiera','Financiera → clientes → procesos → aprendizaje','Clientes → financiera → aprendizaje → procesos','Procesos → aprendizaje → financiera → clientes'],e:'Personas capacitadas mejoran los procesos; eso sube la satisfacción y la retención, y más clientes traen más ventas y participación.'}
+]}}
+];
+
+const fmtN=(x,d=0)=>{const s=x<0?'−':'';const [i,f]=Math.abs(x).toFixed(d).split('.');return s+i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(f?','+f:'')};
+const money=x=>(x<0?'−':'')+'$'+fmtN(Math.abs(Math.round(x)),0);
+const pct=(x,d=2)=>fmtN(x,d)+'%';
+const parseNum=s=>{s=String(s).trim().replace(/[\s$%]/g,'').replace(/^−/,'-');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s)};
+const frc=(i,n)=>i/(1-(1+i)**-n);
+const mk=r=>({rs:(a,b,st)=>{const k=Math.round((b-a)/st);return Math.round((a+st*Math.floor(r()*(k+1)))*1e6)/1e6},pick:a=>a[Math.floor(r()*a.length)]});
+const CALC=[
+{id:'capm',nombre:'CAPM (Ke)',f:'Ke = Rf + β × (Rm − Rf)',gen(r){const{rs}=mk(r);const rf=rs(2,7,.5),pr=rs(3,9,.5),rm=rf+pr,b=rs(.5,2,.1),a=rf+b*pr;
+return{q:`Tasa libre de riesgo ${pct(rf,1)}, retorno esperado del mercado ${pct(rm,1)} y beta ${fmtN(b,1)}. ¿Cuál es el costo del capital propio (Ke)?`,u:'%',a,tol:.05,
+sol:`Ke = ${pct(rf,1)} + ${fmtN(b,1)} × (${pct(rm,1)} − ${pct(rf,1)}) = ${pct(rf,1)} + ${pct(b*pr,2)} = ${pct(a,2)}`}}},
+{id:'wacc',nombre:'WACC',f:'WACC = D/V × Kd × (1 − t) + E/V × Ke',gen(r){const{rs,pick}=mk(r);const wd=rs(20,60,10),kd=rs(6,12,.5),t=pick([20,25,27]),ke=rs(12,20,.5),a=wd/100*kd*(1-t/100)+(1-wd/100)*ke;
+return{q:`Financias ${wd}% con deuda al ${pct(kd,1)} y ${100-wd}% con capital propio (Ke = ${pct(ke,1)}). El impuesto es ${t}%. ¿Cuál es el WACC?`,u:'%',a,tol:.05,
+sol:`WACC = ${fmtN(wd/100,2)} × ${pct(kd,1)} × (1 − ${fmtN(t/100,2)}) + ${fmtN(1-wd/100,2)} × ${pct(ke,1)} = ${pct(wd/100*kd*(1-t/100),2)} + ${pct((1-wd/100)*ke,2)} = ${pct(a,2)}`}}},
+{id:'vp',nombre:'Valor presente',f:'VP = F / (1 + r)ⁿ',gen(r){const{rs}=mk(r);const F=rs(1e6,20e6,5e5),i=rs(5,15,1),n=rs(2,10,1),fac=(1+i/100)**n,a=F/fac;
+return{q:`Recibirás ${money(F)} en ${n} años. Con una tasa de descuento de ${i}% anual, ¿cuánto vale hoy?`,u:'$',a,tol:Math.max(1,a*.005),
+sol:`VP = ${money(F)} / ${fmtN(1+i/100,2)}^${n} = ${money(F)} / ${fmtN(fac,4)} = ${money(a)}`}}},
+{id:'interes',nombre:'Simple vs. compuesto',f:'Compuesto: P(1 + i)ⁿ · Simple: P(1 + i·n)',gen(r){const{rs}=mk(r);const P=rs(1e5,2e6,5e4),i=rs(4,15,1),n=rs(3,12,1),c=P*(1+i/100)**n,s=P*(1+i/100*n),a=c-s;
+return{q:`Inviertes ${money(P)} a ${n} años al ${i}% anual. ¿Cuántos pesos más obtienes con interés compuesto que con interés simple?`,u:'$',a,tol:Math.max(1,a*.005),
+sol:`Compuesto: ${money(P)} × ${fmtN(1+i/100,2)}^${n} = ${money(c)}. Simple: ${money(P)} × (1 + ${fmtN(i/100,2)} × ${n}) = ${money(s)}. Diferencia: ${money(a)}`}}},
+{id:'cuota',nombre:'Cuota fija',f:'C = P × i / (1 − (1 + i)⁻ⁿ)',gen(r){const{rs,pick}=mk(r);const P=rs(1e6,20e6,5e5),i=rs(.8,3,.1),n=pick([6,12,18,24,36]),j=i/100,a=P*frc(j,n);
+return{q:`Pides un crédito de ${money(P)} en ${n} cuotas mensuales iguales, al ${pct(i,1)} mensual. ¿Cuál es la cuota?`,u:'$',a,tol:Math.max(1,a*.005),
+sol:`C = ${money(P)} × ${fmtN(j,3)} / (1 − ${fmtN(1+j,3)}^(−${n})) = ${money(a)}`}}},
+{id:'cae',nombre:'CAE y tasa efectiva',f:'CAE = i mensual × 12 · Efectiva anual = (1 + i)¹² − 1',gen(r){const{rs}=mk(r);const i=rs(.9,3.5,.01),ef=r()<.5;const a=ef?((1+i/100)**12-1)*100:i*12;
+return ef?{q:`Un crédito cobra ${pct(i,2)} mensual. ¿Cuál es su tasa efectiva anual (con capitalización mensual)?`,u:'%',a,tol:.05,sol:`(1 + ${fmtN(i/100,4)})¹² − 1 = ${fmtN((1+i/100)**12,4)} − 1 = ${pct(a,2)}`}
+:{q:`Un crédito de consumo cobra ${pct(i,2)} mensual, sin gastos ni seguros. ¿Cuál es su CAE?`,u:'%',a,tol:.05,sol:`CAE = ${pct(i,2)} × 12 = ${pct(a,2)}`}}},
+{id:'van',nombre:'VAN',f:'VAN = F × (1 − (1 + r)⁻ⁿ) / r − I₀',gen(r){const{rs}=mk(r);const I=rs(2e6,10e6,5e5),n=rs(3,6,1),k=rs(6,15,1),fa=(1-(1+k/100)**-n)/(k/100),F=Math.round(I/fa*(.85+.4*r())/1e4)*1e4,a=F*fa-I;
+return{q:`Un proyecto invierte ${money(I)} hoy y entrega ${money(F)} al final de cada año durante ${n} años. Con una tasa de ${k}%, ¿cuál es su VAN?`,u:'$',a,tol:Math.max(1,I*.003),
+sol:`VAN = ${money(F)} × ${fmtN(fa,4)} − ${money(I)} = ${money(F*fa)} − ${money(I)} = ${money(a)}. ${a>=0?'Conviene':'No conviene'}.`}}},
+{id:'tir',nombre:'TIR',f:'TIR = (Fₙ / I₀)^(1/n) − 1',gen(r){const{rs}=mk(r);const I=rs(1e6,10e6,5e5),n=rs(2,6,1),g=rs(5,25,1),F=Math.round(I*(1+g/100)**n/1e3)*1e3,a=((F/I)**(1/n)-1)*100;
+return{q:`Inviertes ${money(I)} hoy y recibes un solo pago de ${money(F)} en ${n} años. ¿Cuál es la TIR anual?`,u:'%',a,tol:.05,
+sol:`TIR = (${money(F)} / ${money(I)})^(1/${n}) − 1 = ${fmtN(F/I,4)}^(1/${n}) − 1 = ${pct(a,2)}`}}},
+{id:'caue',nombre:'CAUE',f:'CAUE = I₀ × i / (1 − (1 + i)⁻ⁿ) + costo anual',gen(r){const{rs}=mk(r);const I=rs(5e6,30e6,1e6),C=rs(5e5,5e6,1e5),n=rs(3,10,1),i=rs(6,14,1),q=I*frc(i/100,n),a=q+C;
+return{q:`Una máquina cuesta ${money(I)}, dura ${n} años y tiene un costo de operación de ${money(C)} al año. Con una tasa de ${i}%, ¿cuál es su CAUE?`,u:'$',a,tol:Math.max(1,a*.005),
+sol:`CAUE = ${money(I)} × ${fmtN(i/100,2)} / (1 − ${fmtN(1+i/100,2)}^(−${n})) + ${money(C)} = ${money(q)} + ${money(C)} = ${money(a)}`}}},
+{id:'fisher',nombre:'Tasa real (Fisher)',f:'Real = (1 + nominal) / (1 + inflación) − 1',gen(r){const{rs}=mk(r);const n=rs(4,14,.5),pi=rs(2,8,.5),a=((1+n/100)/(1+pi/100)-1)*100;
+return{q:`Un depósito rinde ${pct(n,1)} nominal anual y la inflación es ${pct(pi,1)}. ¿Cuál es la tasa real exacta?`,u:'%',a,tol:.05,
+sol:`Real = ${fmtN(1+n/100,3)} / ${fmtN(1+pi/100,3)} − 1 = ${pct(a,2)}`}}},
+{id:'optimo',nombre:'Producción óptima',f:'P = CMg (o IMg = CMg)',gen(r){const{rs,pick}=mk(r);const a0=rs(0,18,2),b=pick([1,2,4,5]),P=a0+rs(10,100,2),a=(P-a0)/b;
+return{q:`En competencia perfecta el precio es $${fmtN(P)} y el costo marginal es CMg = ${a0} + ${b>1?b:''}q. ¿Cuántas unidades conviene producir?`,u:'unidades',a,tol:.05,
+sol:`P = CMg → ${fmtN(P)} = ${a0} + ${b>1?b:''}q → q = (${fmtN(P)} − ${a0}) / ${b} = ${fmtN(a,2)}`}}}
+];
+
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const KEY='archipielagoICO.v1';
+const blank=()=>({v:1,coins:0,dom:{},jefes:{},rec:0});
+let S=blank();
+const load=()=>{try{const t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&t.v===1)S=Object.assign(blank(),t)}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}stats()};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const domN=I=>I.q.filter(q=>S.dom[q.id]).length;
+const estrellas=I=>{if(!S.jefes[I.id])return 0;const d=domN(I),n=I.q.length;return 1+(d>=Math.ceil(n/2)?1:0)+(d===n?1:0)};
+const totalEst=()=>ISLAS.reduce((s,I)=>s+estrellas(I),0);
+const moneda='<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#f2c94c" stroke="#b8860b" stroke-width="1.5"/><path d="M10 5v10M7.5 7.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4" fill="none" stroke="#8a6408" stroke-width="1.4" stroke-linecap="round"/></svg>';
+const corazon=on=>`<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.5S2.5 12.6 2.5 7.4A4 4 0 0 1 10 5.3a4 4 0 0 1 7.5 2.1c0 5.2-7.5 10.1-7.5 10.1z" fill="${on?'#ff5a5f':'none'}" stroke="${on?'#c9303a':'currentColor'}" stroke-width="1.4" opacity="${on?1:.45}"/></svg>`;
+const estrTxt=n=>'<span class="est" aria-label="'+n+' de 3 estrellas">'+'★'.repeat(n)+'<span class="off">'+'★'.repeat(3-n)+'</span></span>';
+let limpiar=()=>{};
+
+function stats(){
+  $('#stats').innerHTML=`<span title="Monedas">${moneda}<b>${fmtN(S.coins)}</b><span class="sr"> monedas</span></span><span title="Estrellas"><span class="star">★</span><b>${totalEst()}</b>/18</span><span title="Récord del contrarreloj">Récord <b>${fmtN(S.rec)}</b></span>`;
+}
+
+/* ---------- Mapa ---------- */
+function blob(cx,cy,r,seed,sx=1.25,sy=.8){let s=seed;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};const n=9,p=[];
+  for(let k=0;k<n;k++){const a=k/n*2*Math.PI,rr=r*(.84+.28*rnd());p.push([cx+Math.cos(a)*rr*sx,cy+Math.sin(a)*rr*sy])}
+  const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],f=v=>v.toFixed(1);let m0=m(p[n-1],p[0]),d=`M${f(m0[0])} ${f(m0[1])}`;
+  for(let k=0;k<n;k++){const q=p[k],mm=m(q,p[(k+1)%n]);d+=`Q${f(q[0])} ${f(q[1])} ${f(mm[0])} ${f(mm[1])}`}return d+'Z'}
+const palma=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0q4-22-3-44" stroke="#7a5230" stroke-width="5" fill="none" stroke-linecap="round"/>${[-150,-110,-60,-20,20].map(a=>`<ellipse cx="-3" cy="-44" rx="17" ry="5" fill="#2f8a50" transform="rotate(${a} -3 -44) translate(14 0)"/>`).join('')}</g>`;
+const hitos={
+  mercado:(x,y,c)=>`<g transform="translate(${x} ${y})"><rect x="-22" y="-14" width="44" height="22" fill="#fff6e0" stroke="#7a5230" stroke-width="2"/><path d="M-28-14L0-36 28-14z" fill="${c}" stroke="#7a5230" stroke-width="2"/><path d="M-14-14L0-36M14-14L0-36" stroke="#fff" stroke-width="3"/><rect x="-8" y="-6" width="16" height="14" fill="#7a5230"/></g>`,
+  micro:(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-10 8L-6-40h12L10 8z" fill="#fff"/><path d="M-9-4h18M-7.5-22h15" stroke="#e0533c" stroke-width="7"/><rect x="-9" y="-50" width="18" height="10" fill="#ffe27a" stroke="#333" stroke-width="2"/><path d="M-11-50L0-60 11-50z" fill="#e0533c"/></g>`,
+  tiempo:(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M-14-40h28L0-16z" fill="${c}" stroke="#5b4630" stroke-width="2.5"/><path d="M-14 8h28L0-16z" fill="#f4dca6" stroke="#5b4630" stroke-width="2.5"/><path d="M-16-42h32M-16 10h32" stroke="#5b4630" stroke-width="5" stroke-linecap="round"/><path d="M-8 6h16L0-2z" fill="#c49a52"/></g>`,
+  beta:(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 0q10-26 34-30q-12 14-10 30z" fill="#4b5d6b"/><path d="M-6 2q22 6 46 0" stroke="#e8f7fb" stroke-width="2.5" fill="none"/></g>`,
+  van:(x,y)=>palma(x-26,y+4,1.05)+palma(x+24,y+8,.85),
+  estrategia:(x,y,c)=>`<g transform="translate(${x} ${y})"><rect x="-16" y="-30" width="32" height="38" fill="#b9a98c" stroke="#5b4630" stroke-width="2"/><path d="M-16-30v-7h7v7h5v-7h8v7h5v-7h7v7" fill="#b9a98c" stroke="#5b4630" stroke-width="2"/><rect x="-6" y="-6" width="12" height="14" fill="#5b4630"/><path d="M0-37v-22" stroke="#5b4630" stroke-width="2.5"/><path d="M1-59h18l-5 6 5 6H1z" fill="${c}"/></g>`
+};
+function islaSVG(I,k){const {x,y,r}=I,e=estrellas(I);return `<g class="isla" data-isla="${I.id}" tabindex="0" role="button" aria-label="${esc(I.nombre)}: ${esc(I.area)}, ${e} de 3 estrellas">
+  <path d="${blob(x,y+6,r*1.28,k*97+11,1.3,.86)}" fill="var(--shallow)"/>
+  <path d="${blob(x,y+10,r,k*31+7)}" fill="#c49a52"/>
+  <path d="${blob(x,y,r,k*31+7)}" fill="var(--sand)"/>
+  <path d="${blob(x,y-r*.12,r*.68,k*53+3)}" fill="var(--grass)"/>
+  <path d="${blob(x-r*.15,y-r*.25,r*.32,k*13+5)}" fill="#6cc785" opacity=".7"/>
+  ${hitos[I.id](x+(I.id==='beta'?r*.55:0),y-r*.05,I.color)}
+  ${I.id==='beta'?palma(x-r*.35,y-r*.02,.9):''}
+  <text x="${x}" y="${y+r*.86+22}" class="lbl">${esc(I.nombre)}</text>
+  <text x="${x}" y="${y+r*.86+48}" class="lbl est-s">${'★'.repeat(e)}<tspan class="off">${'★'.repeat(3-e)}</tspan></text></g>`}
+function relojSVG(){const x=500,y=318;return `<g class="isla" data-reloj="1" tabindex="0" role="button" aria-label="Faro del Contrarreloj: ejercicios de cálculo con tiempo">
+  <path d="${blob(x,y+6,58,5,1.3,.86)}" fill="var(--shallow)"/><path d="${blob(x,y+8,46,3)}" fill="#6b6f78"/><path d="${blob(x,y,46,3)}" fill="#9aa0a8"/>
+  <path d="M${x-18} ${y+2}L${x-12} ${y-74}h24L${x+18} ${y+2}z" fill="#fff"/><path d="M${x-16} ${y-16}h32M${x-14} ${y-44}h28" stroke="#ff6b4a" stroke-width="9"/>
+  <circle cx="${x}" cy="${y-92}" r="22" fill="#fffaf0" stroke="#1b2830" stroke-width="3"/><path d="M${x} ${y-92}v-14M${x} ${y-92}l10 6" stroke="#1b2830" stroke-width="3" stroke-linecap="round"/>
+  <text x="${x}" y="${y+56}" class="lbl">Faro del Contrarreloj</text></g>`}
+function mapa(){limpiar();limpiar=()=>{};
+  const todos=ISLAS.every(I=>S.jefes[I.id]);
+  const rutas=ISLAS.map(I=>`<path d="M500 300Q${(500+I.x)/2+40} ${(300+I.y)/2-30} ${I.x} ${I.y}" class="ruta"/>`).join('');
+  app.innerHTML=`<section class="mapa">
+  <svg viewBox="0 0 1000 660" class="carta" role="group" aria-label="Mapa del archipiélago">
+   <path d="M0 0h1000v660H0z" fill="var(--sea)"/>
+   ${[[90,300],[330,600],[690,300],[940,620],[330,40],[690,630]].map(([a,b])=>`<path d="M${a} ${b}q12-8 24 0t24 0" class="ola"/>`).join('')}
+   ${rutas}${ISLAS.map(islaSVG).join('')}${relojSVG()}
+  </svg>
+  ${todos?'<p class="tesoro">Venciste a los seis jefes: encontraste el tesoro del archipiélago. Ahora busca las 18 estrellas dominando cada pregunta.</p>':''}
+  <div class="cards">${ISLAS.map(I=>{const e=estrellas(I);return `<button class="card" data-isla="${I.id}" style="--c:${I.color}"><span class="cn">${esc(I.nombre)}</span><span class="ca">${esc(I.area)}</span><span class="cm">${estrTxt(e)} ${domN(I)}/${I.q.length} dominadas ${S.jefes[I.id]?'· jefe vencido':''}</span></button>`}).join('')}
+   <button class="card reloj" data-reloj="1" style="--c:#ff6b4a"><span class="cn">Faro del Contrarreloj</span><span class="ca">VAN, TIR, CAPM, WACC, cuotas, CAE y más, con datos nuevos en cada partida</span><span class="cm">Récord: ${fmtN(S.rec)} puntos</span></button>
+  </div></section>`;
+  app.querySelectorAll('[data-isla]').forEach(el=>{const go=()=>isla(el.dataset.isla);el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+  app.querySelectorAll('[data-reloj]').forEach(el=>{el.addEventListener('click',reloj);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reloj()}})});
+  window.scrollTo(0,0);
+}
+
+/* ---------- Islas ---------- */
+let R=null;
+function isla(id){limpiar();limpiar=()=>{R=null};const I=ISLAS.find(x=>x.id===id);
+  const qs=shuffle(I.q.filter(q=>!S.dom[q.id])).concat(shuffle(I.q.filter(q=>S.dom[q.id]))).slice(0,8);
+  R={I,qs,i:0,vidas:3,racha:0,ganadas:0,fase:'q',cola:I.jefe.p.map((_,k)=>k),ord:[],resp:null,ocultas:[],ok:0};
+  nuevaP();window.scrollTo(0,0)}
+const actual=()=>R.fase==='q'?R.qs[R.i]:R.I.jefe.p[R.cola[0]];
+function nuevaP(){R.ord=shuffle([0,1,2,3]);R.resp=null;R.ocultas=[];jugar()}
+function jugar(){const I=R.I,P=actual(),jefe=R.fase==='j',nJ=I.jefe.p.length;
+  const prog=jefe?`<div class="hp" aria-label="Vida del jefe"><span style="width:${R.cola.length/nJ*100}%"></span></div><span class="pl">${esc(I.jefe.nombre)}: ${R.cola.length} de ${nJ} golpes restantes</span>`
+    :`<div class="hp av" aria-hidden="true"><span style="width:${R.i/R.qs.length*100}%"></span></div><span class="pl">Pregunta ${R.i+1} de ${R.qs.length}</span>`;
+  const resp=R.resp!==null,bien=resp&&R.resp===0;
+  app.innerHTML=`<section class="juego" style="--c:${I.color}">
+   <div class="barra"><button class="bt sec" id="volver">Mapa</button><h2>${esc(I.nombre)}</h2><span class="vidas" aria-label="${R.vidas} vidas">${[0,1,2,3,4].slice(0,Math.max(3,R.vidas)).map(k=>corazon(k<R.vidas)).join('')}</span></div>
+   <div class="prog">${prog}</div>
+   ${jefe?`<div class="caso"><b>${esc(I.jefe.nombre)}</b> ${esc(I.jefe.caso)}</div>`:''}
+   <div class="preg"><p class="pt">${esc(P.t)}</p>
+    <div class="ops">${R.ord.map((o,k)=>{const oc=R.ocultas.includes(o);let cl='op';if(resp){if(o===0)cl+=' ok';else if(o===R.resp)cl+=' bad'}
+      return `<button class="${cl}" data-o="${o}" ${resp||oc?'disabled':''} ${oc?'style="visibility:hidden"':''}><span class="lt">${'ABCD'[k]}</span><span>${esc(P.o[o])}</span></button>`}).join('')}</div>
+    ${resp?`<div class="fb ${bien?'si':'no'}" role="status"><b>${bien?'¡Correcto!':'Incorrecto.'}</b> ${esc(P.e)}</div><div class="acc"><button class="bt" id="sig">${R.vidas<=0?'Ver resultado':'Siguiente'}</button></div>`
+     :`<div class="acc com"><button class="bt sec" id="c50" ${S.coins<15?'disabled':''}>50:50 · 15 ${moneda}</button><button class="bt sec" id="cvida" ${S.coins<40||R.vidas>=5?'disabled':''}>Vida extra · 40 ${moneda}</button></div>`}
+   </div></section>`;
+  $('#volver').onclick=mapa;
+  app.querySelectorAll('.op').forEach(b=>b.onclick=()=>responder(+b.dataset.o));
+  if(resp){$('#sig').onclick=siguiente;$('#sig').focus()}
+  else{$('#c50').onclick=()=>{if(S.coins<15||R.ocultas.length)return;S.coins-=15;R.ocultas=shuffle([1,2,3]).slice(0,2);save();jugar()};
+       $('#cvida').onclick=()=>{if(S.coins<40||R.vidas>=5)return;S.coins-=40;R.vidas++;save();jugar()}}
+}
+function responder(o){if(R.resp!==null)return;R.resp=o;const P=actual();
+  if(o===0){R.racha++;R.ok++;const c=10+(R.racha>=3?5:0);S.coins+=c;R.ganadas+=c;if(R.fase==='q')S.dom[P.id]=1}
+  else{R.racha=0;R.vidas--}
+  save();jugar()}
+function siguiente(){if(R.vidas<=0)return final(false);
+  if(R.fase==='q'){R.i++;if(R.i>=R.qs.length)return intro();return nuevaP()}
+  const k=R.cola.shift();if(R.resp!==0)R.cola.push(k);
+  if(!R.cola.length)return final(true);nuevaP()}
+function intro(){const I=R.I;R.fase='j';
+  app.innerHTML=`<section class="juego intro" style="--c:${I.color}"><div class="preg"><p class="kick">Aparece el jefe de la isla</p><h2 class="jn">${esc(I.jefe.nombre)}</h2><p>${esc(I.jefe.caso)}</p><p>Debes acertar sus ${I.jefe.p.length} preguntas. Cada error te cuesta una vida y la pregunta vuelve al final.</p><div class="acc"><button class="bt" id="pelear">Enfrentarlo</button></div></div></section>`;
+  $('#pelear').onclick=nuevaP;$('#pelear').focus()}
+function final(gano){const I=R.I;if(gano){S.coins+=30;R.ganadas+=30;S.jefes[I.id]=1;save()}
+  const e=estrellas(I),todos=ISLAS.every(x=>S.jefes[x.id]);
+  app.innerHTML=`<section class="juego intro" style="--c:${I.color}"><div class="preg">
+   <p class="kick">${esc(I.nombre)}</p><h2 class="jn">${gano?'¡Venciste '+esc(I.jefe.nombre.replace(/^El /,'al ').replace(/^La /,'a la '))+'!':'Te quedaste sin vidas'}</h2>
+   <p>${gano?'Ganaste '+R.ganadas+' monedas en esta ronda.':'Ganaste '+R.ganadas+' monedas igual. Lo que respondiste bien quedó guardado.'}</p>
+   <p>${estrTxt(e)} &nbsp;${domN(I)} de ${I.q.length} preguntas dominadas.${gano&&e<3?' Juega de nuevo: primero salen las que aún no dominas.':''}</p>
+   ${gano&&todos?'<p class="tesoro">¡Venciste a los seis jefes y encontraste el tesoro del archipiélago!</p>':''}
+   <div class="acc"><button class="bt" id="otra">Jugar otra vez</button><button class="bt sec" id="mapa">Volver al mapa</button></div></div></section>`;
+  $('#otra').onclick=()=>isla(I.id);$('#mapa').onclick=mapa;$('#otra').focus()}
+
+/* ---------- Contrarreloj ---------- */
+let T=null;
+const DUR=240;
+function reloj(){limpiar();limpiar=()=>{};
+  app.innerHTML=`<section class="juego" style="--c:#ff6b4a"><div class="barra"><button class="bt sec" id="volver">Mapa</button><h2>Faro del Contrarreloj</h2></div>
+  <div class="preg"><p>Ejercicios de cálculo con datos nuevos en cada partida. Ten a mano tu calculadora y escribe la respuesta con coma decimal (por ejemplo 15,5 o 2.231.573).</p>
+  <ul class="reglas"><li><b>Contrarreloj:</b> 4 minutos. Cada acierto suma 10 puntos más un bono por racha. Un error o saltar te quita tiempo.</li><li><b>Práctica:</b> sin reloj y con el tema que elijas, para aprender el desarrollo. No da monedas.</li><li>Las monedas del contrarreloj (1 por cada 5 puntos) sirven para comprar ayudas en las islas.</li></ul>
+  <label class="lab" for="tema">Tema</label><select id="tema"><option value="">Todos los temas</option>${CALC.map(c=>`<option value="${c.id}">${esc(c.nombre)}</option>`).join('')}</select>
+  <div class="acc"><button class="bt" id="crono">Empezar contrarreloj</button><button class="bt sec" id="prac">Practicar sin reloj</button></div>
+  <p class="pl">Tu récord: ${fmtN(S.rec)} puntos</p></div></section>`;
+  $('#volver').onclick=mapa;
+  $('#crono').onclick=()=>iniciar(true,$('#tema').value);$('#prac').onclick=()=>iniciar(false,$('#tema').value);window.scrollTo(0,0)}
+function iniciar(crono,tema){limpiar();
+  T={crono,tema,pool:tema?CALC.filter(c=>c.id===tema):CALC,pts:0,racha:0,ok:0,mal:0,p:null,g:null,resp:null,fin:0,rest:DUR*1000,pausa:true,iv:null,ult:''};
+  if(crono)T.iv=setInterval(tick,200);
+  limpiar=()=>{if(T&&T.iv)clearInterval(T.iv);T=null};
+  nuevoC()}
+const ahora=()=>performance.now();
+const restante=()=>T.pausa?T.rest:T.fin-ahora();
+function correr(){if(T.crono&&T.pausa){T.fin=ahora()+T.rest;T.pausa=false}}
+function parar(){if(T.crono&&!T.pausa){T.rest=T.fin-ahora();T.pausa=true}}
+function castigo(ms){if(!T.crono)return;if(T.pausa)T.rest-=ms;else T.fin-=ms;tick()}
+function tick(){if(!T||!T.crono)return;const r=Math.max(0,restante()),el=$('#tiempo');
+  if(el){const s=Math.ceil(r/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');el.classList.toggle('poco',s<=30)}
+  if(r<=0)finC()}
+function nuevoC(){let g;do{g=T.pool[Math.floor(Math.random()*T.pool.length)]}while(T.pool.length>1&&g.id===T.ult);
+  T.ult=g.id;T.g=g;T.p=g.gen(Math.random);T.resp=null;T.verF=false;renderC();correr()}
+const fmtA=(p,v)=>p.u==='%'?pct(v,2):p.u==='$'?money(v):fmtN(v,2)+' '+p.u;
+function renderC(){const p=T.p,resp=T.resp!==null;
+  app.innerHTML=`<section class="juego" style="--c:#ff6b4a"><div class="barra"><button class="bt sec" id="salir">${T.crono?'Abandonar':'Terminar'}</button><h2>${T.crono?'Contrarreloj':'Práctica'}</h2>${T.crono?'<span class="tiempo" id="tiempo" aria-live="off">4:00</span>':''}</div>
+  <div class="prog marc"><span>Puntos <b>${T.pts}</b></span><span>Aciertos <b>${T.ok}</b></span><span>Racha <b>${T.racha}</b></span></div>
+  <div class="preg"><p class="kick">${esc(T.g.nombre)}</p><p class="pt">${esc(p.q)}</p>
+  ${T.verF||resp?`<p class="form">Fórmula: ${esc(T.g.f)}</p>`:''}
+  <form id="fr" class="resp" autocomplete="off"><label class="sr" for="r">Tu respuesta</label><input id="r" inputmode="decimal" placeholder="Tu respuesta" ${resp?'disabled':''} value="${resp?esc(T.resp):''}"><span class="u">${p.u==='$'?'pesos':p.u}</span>${resp?'':'<button class="bt" id="ok">Responder</button>'}</form>
+  ${resp?`<div class="fb ${T.bien?'si':'no'}" role="status"><b>${T.bien?'¡Correcto!':'No esta vez.'}</b> Respuesta: ${esc(fmtA(p,p.a))}.<br>${esc(p.sol)}</div><div class="acc"><button class="bt" id="sig">Siguiente</button></div>`
+   :`<div class="acc com">${T.verF?'':`<button class="bt sec" id="vf" type="button">Ver fórmula${T.crono?' · −10 s':''}</button>`}<button class="bt sec" id="sal" type="button">Saltar${T.crono?' · −5 s':''}</button></div><p class="msg" id="msg" role="status"></p>`}
+  </div></section>`;
+  tick();if(!T)return;
+  $('#salir').onclick=()=>finC();
+  if(resp){$('#sig').onclick=nuevoC;$('#sig').focus();return}
+  $('#fr').onsubmit=e=>{e.preventDefault();contestar()};
+  if($('#vf'))$('#vf').onclick=()=>{T.verF=true;castigo(10000);if(!T)return;const v=$('#r').value;renderC();$('#r').value=v;$('#r').focus()};
+  $('#sal').onclick=()=>{T.racha=0;castigo(5000);if(T)nuevoC()};
+  $('#r').focus()}
+function contestar(){const v=parseNum($('#r').value),p=T.p;
+  if(!isFinite(v)){$('#msg').textContent='Escribe un número, por ejemplo 15,5 o 1.250.000.';return}
+  parar();T.resp=$('#r').value.trim();T.bien=Math.abs(v-p.a)<=p.tol;
+  if(T.bien){T.ok++;T.racha++;T.pts+=10+Math.min(10,2*(T.racha-1))}else{T.mal++;T.racha=0;castigo(10000)}
+  if(T)renderC()}
+function finC(){if(!T)return;const t=T;if(t.iv)clearInterval(t.iv);T=null;limpiar=()=>{};
+  const mon=t.crono?Math.floor(t.pts/5):0,rec=t.crono&&t.pts>S.rec;S.coins+=mon;if(rec)S.rec=t.pts;save();
+  app.innerHTML=`<section class="juego intro" style="--c:#ff6b4a"><div class="preg"><p class="kick">${t.crono?'Se acabó el tiempo':'Práctica terminada'}</p>
+  <h2 class="jn">${t.pts} puntos</h2><p>${t.ok} aciertos y ${t.mal} errores. ${t.crono?`Ganaste ${mon} monedas para usar en las islas.`:'La práctica no da monedas: juega el contrarreloj para ganarlas.'}</p>
+  ${rec?'<p class="tesoro">¡Nuevo récord!</p>':t.crono?`<p>Tu récord es ${fmtN(S.rec)} puntos.</p>`:''}
+  <div class="acc"><button class="bt" id="otra">Otra partida</button><button class="bt sec" id="mapa">Volver al mapa</button></div></div></section>`;
+  $('#otra').onclick=()=>iniciar(t.crono,t.tema);$('#mapa').onclick=mapa;$('#otra').focus()}
+
+/* ---------- Teclado, reinicio y arranque ---------- */
+addEventListener('keydown',e=>{if(!R||!app.querySelector('.ops'))return;if(e.target.closest&&e.target.closest('input,select,textarea'))return;
+  const k='1234abcd'.indexOf(e.key.toLowerCase());if(k<0||R.resp!==null)return;const b=app.querySelectorAll('.op')[k%4];if(b&&!b.disabled)b.click()});
+$('#reset').onclick=()=>{const c=$('#conf');c.hidden=false;$('#borrar').focus()};
+$('#cancelar').onclick=()=>{$('#conf').hidden=true};
+$('#borrar').onclick=()=>{S=blank();save();$('#conf').hidden=true;mapa()};
+window.claude?.hot?.snapshot?.(()=>({S}));
+const boot=d=>{load();if(d&&d.S&&d.S.v===1&&!Object.keys(S.dom).length&&!S.coins)S=Object.assign(blank(),d.S);stats();mapa()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+
+}
+</script>
+</body>
+</html>
