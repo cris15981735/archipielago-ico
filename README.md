@@ -1,14 +1,25 @@
 # Archipiélago ICO
 
-## [▶ Jugar ahora](https://cris15981735.github.io/archipielago-ico/)
+Material de práctica para el examen de licenciatura de Ingeniería Comercial (banco de preguntas ICO 2025): un juego, ejercicios resueltos en video, las respuestas en PDF y los cálculos en Excel.
 
-Si el enlace no abre, descarga [`index.html`](index.html) y ábrelo con doble clic en tu navegador.
+> Material de estudio no oficial, hecho por un estudiante. No es un recurso oficial de la universidad.
 
-Juego de práctica para el examen de licenciatura de Ingeniería Comercial. Es un solo archivo, `index.html`, que funciona en el navegador sin instalar nada.
+## Contenido
 
-> Material de estudio no oficial, hecho por un estudiante. No es un recurso oficial de la universidad. Las preguntas están redactadas con palabras propias.
+| | Qué es | Enlace |
+|---|---|---|
+| 🎮 | Juego de práctica | [Jugar ahora](https://cris15981735.github.io/archipielago-ico/) |
+| 🎬 | Ejercicios resueltos en video | [Ver en la página de videos](https://cris15981735.github.io/archipielago-ico/videos.html) · [Lista en YouTube](https://www.youtube.com/playlist?list=PLZjw-iUPFVjY) |
+| 📄 | Respuestas del banco | [Banco_ICO_2025_Respuestas.pdf](Banco_ICO_2025_Respuestas.pdf) |
+| 📊 | Ejercicios en Excel | [Ejercicios_ICO_2025.xlsx](Ejercicios_ICO_2025.xlsx) |
 
-## Cómo se juega
+## 🎮 Jugar
+
+### [▶ Jugar ahora](https://cris15981735.github.io/archipielago-ico/)
+
+Si el enlace no abre, descarga [`index.html`](index.html) y ábrelo con doble clic en tu navegador. Funciona sin instalar nada. Las preguntas del juego están redactadas con palabras propias.
+
+### Cómo se juega
 
 - **Islas:** hay 6 islas, una por área (entorno empresarial, análisis económico intermedio, herramientas de economía, análisis financiero, formulación y evaluación de proyectos, administración avanzada). Cada partida trae hasta 8 preguntas de 4 opciones y tienes 3 vidas. Después de cada respuesta ves la explicación.
 - **Jefe:** al final de cada isla hay un caso por pasos. Si fallas un paso, vuelve al final de la fila y pierdes una vida.
@@ -19,6 +30,22 @@ Juego de práctica para el examen de licenciatura de Ingeniería Comercial. Es u
 
 El progreso se guarda solo en tu navegador. No se envía nada a ningún servidor.
 
-## Respuestas del banco
+## 🎬 Videos
 
-Respuestas del banco en PDF: [Banco_ICO_2025_Respuestas.pdf](Banco_ICO_2025_Respuestas.pdf)
+Ejercicios del banco explicados paso a paso. Haz clic en una miniatura para verlo en YouTube, o mira la lista completa en la [página de videos](https://cris15981735.github.io/archipielago-ico/videos.html).
+
+<table>
+<tr><td align="center" valign="top"><a href="https://www.youtube.com/watch?v=0_oplEJBc78&list=PLZjw-iUPFVjY"><img src="https://img.youtube.com/vi/0_oplEJBc78/mqdefault.jpg" width="240" alt="P4 · Costo de capital propio (Ke) con CAPM"></a><br><b>P4</b> · Costo de capital propio (Ke) con CAPM</td><td align="center" valign="top"><a href="https://www.youtube.com/watch?v=-yVsoJxeb3U&list=PLZjw-iUPFVjY"><img src="https://img.youtube.com/vi/-yVsoJxeb3U/mqdefault.jpg" width="240" alt="P10 · Crédito universitario en 6 cuotas al 2% mensual"></a><br><b>P10</b> · Crédito universitario en 6 cuotas al 2% mensual</td><td align="center" valign="top"><a href="https://www.youtube.com/watch?v=CXOBRiUY3nE&list=PLZjw-iUPFVjY"><img src="https://img.youtube.com/vi/CXOBRiUY3nE/mqdefault.jpg" width="240" alt="P15 · Exigencia del inversionista con CAPM (Bonos BCCh e IPSA)"></a><br><b>P15</b> · Exigencia del inversionista con CAPM (Bonos BCCh e IPSA)</td></tr>
+<tr><td align="center" valign="top"><a href="https://www.youtube.com/watch?v=aDPKNIFemuk&list=PLZjw-iUPFVjY"><img src="https://img.youtube.com/vi/aDPKNIFemuk/mqdefault.jpg" width="240" alt="P18 · Interés simple vs. compuesto"></a><br><b>P18</b> · Interés simple vs. compuesto</td><td align="center" valign="top"><a href="https://www.youtube.com/watch?v=lNXCq5O2eb0&list=PLZjw-iUPFVjY"><img src="https://img.youtube.com/vi/lNXCq5O2eb0/mqdefault.jpg" width="240" alt="P24 · Comparar proyectos de distinta vida útil con CAUE"></a><br><b>P24</b> · Comparar proyectos de distinta vida útil con CAUE</td><td align="center" valign="top"><a href="https://www.youtube.com/watch?v=ZBgcBHzs6To&list=PLZjw-iUPFVjY"><img src="https://img.youtube.com/vi/ZBgcBHzs6To/mqdefault.jpg" width="240" alt="P26 y P35 · Costo de capital con betas de empresas comparables"></a><br><b>P26 y P35</b> · Costo de capital con betas de empresas comparables</td></tr>
+<tr><td align="center" valign="top"><a href="https://www.youtube.com/watch?v=qhoSboaeDiY&list=PLZjw-iUPFVjY"><img src="https://img.youtube.com/vi/qhoSboaeDiY/mqdefault.jpg" width="240" alt="P27 · Valor presente de un flujo futuro"></a><br><b>P27</b> · Valor presente de un flujo futuro</td><td align="center" valign="top"><a href="https://www.youtube.com/watch?v=0R7O96gxoiA&list=PLZjw-iUPFVjY"><img src="https://img.youtube.com/vi/0R7O96gxoiA/mqdefault.jpg" width="240" alt="P30 · Leasing financiero vs. crédito: flujo de caja y VAN"></a><br><b>P30</b> · Leasing financiero vs. crédito: flujo de caja y VAN</td><td align="center" valign="top"><a href="https://www.youtube.com/watch?v=PA5hQo2Fsfw&list=PLZjw-iUPFVjY"><img src="https://img.youtube.com/vi/PA5hQo2Fsfw/mqdefault.jpg" width="240" alt="P39 · Paradoja VAN vs. TIR en proyectos excluyentes"></a><br><b>P39</b> · Paradoja VAN vs. TIR en proyectos excluyentes</td></tr>
+</table>
+
+> ⏳ Faltan 4 videos (P36, P42, P44 y el video con todos los ejercicios), que se van a subir en las próximas horas, ya que alcanzamos el límite máximo de subidas por el día.
+
+## 📄 Respuestas en PDF
+
+[Banco_ICO_2025_Respuestas.pdf](Banco_ICO_2025_Respuestas.pdf): las respuestas a las preguntas del banco, con su desarrollo.
+
+## 📊 Excel
+
+[Ejercicios_ICO_2025.xlsx](Ejercicios_ICO_2025.xlsx): los ejercicios de cálculo con sus fórmulas, una hoja por ejercicio y una hoja índice. Descárgalo con el botón de descarga de GitHub para abrirlo en Excel.
