@@ -6,14 +6,6 @@ Material de práctica para el examen de licenciatura de Ingeniería Comercial (b
 
 > 💻 Este repositorio está hecho para verse en un computador, no en el celular.
 
-### Cómo descargar los archivos
-
-Si un enlace no abre, o no puedes descargar el juego (`index.html`), el PDF o el Excel:
-
-1. En la lista de archivos de este repositorio, haz clic en el archivo que quieres.
-2. Arriba a la derecha del archivo, haz clic en el botón **Download raw file**, el que tiene este ícono: <img src="img/download.svg" width="20" height="20" alt="ícono de descarga: una flecha hacia abajo sobre una bandeja">
-3. El archivo queda en tu carpeta de descargas. El juego se abre con doble clic en `index.html`, y se juega en tu navegador sin instalar nada.
-
 ## Contenido
 
 | | Qué es | Enlace |
@@ -27,7 +19,7 @@ Si un enlace no abre, o no puedes descargar el juego (`index.html`), el PDF o el
 
 ### [▶ Jugar ahora](https://cris15981735.github.io/archipielago-ico/)
 
-Funciona en el navegador, sin instalar nada. Si el enlace no abre, mira [Cómo descargar los archivos](#cómo-descargar-los-archivos). Las preguntas del juego están redactadas con palabras propias.
+Funciona en el navegador, sin instalar nada. Si el enlace no abre, mira [Si no puedes descargar los archivos](#si-no-puedes-descargar-los-archivos-lee-esto), al final de esta página. Las preguntas del juego están redactadas con palabras propias.
 
 ### Cómo se juega
 
@@ -58,4 +50,12 @@ Ejercicios del banco explicados paso a paso. Haz clic en una miniatura para verl
 
 ## 📊 Excel
 
-[Ejercicios_ICO_2025.xlsx](Ejercicios_ICO_2025.xlsx): los ejercicios de cálculo con sus fórmulas, una hoja por ejercicio y una hoja índice. Para abrirlo en Excel, descárgalo como se explica en [Cómo descargar los archivos](#cómo-descargar-los-archivos).
+[Ejercicios_ICO_2025.xlsx](Ejercicios_ICO_2025.xlsx): los ejercicios de cálculo con sus fórmulas, una hoja por ejercicio y una hoja índice. Para abrirlo en Excel, descárgalo como se explica en [Si no puedes descargar los archivos](#si-no-puedes-descargar-los-archivos-lee-esto), al final de esta página.
+
+## Si no puedes descargar los archivos, lee esto
+
+Si un enlace no abre, o no puedes descargar el juego (`index.html`), el PDF o el Excel:
+
+1. En la lista de archivos de este repositorio, haz clic en el archivo que quieres.
+2. Arriba a la derecha del archivo, haz clic en el botón **Download raw file**, el que tiene este ícono: <img src="img/download.svg" width="20" height="20" alt="ícono de descarga: una flecha hacia abajo sobre una bandeja">
+3. El archivo queda en tu carpeta de descargas. El juego se abre con doble clic en `index.html`, y se juega en tu navegador sin instalar nada.
