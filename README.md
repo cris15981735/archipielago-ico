@@ -1,5 +1,9 @@
 # Archipiélago ICO
 
+## [▶ Jugar ahora](https://cris15981735.github.io/archipielago-ico/)
+
+Si el enlace no abre, descarga [`index.html`](index.html) y ábrelo con doble clic en tu navegador.
+
 Juego de práctica para el examen de licenciatura de Ingeniería Comercial. Es un solo archivo, `index.html`, que funciona en el navegador sin instalar nada.
 
 > Material de estudio no oficial, hecho por un estudiante. No es un recurso oficial de la universidad. Las preguntas están redactadas con palabras propias.
@@ -18,10 +22,3 @@ El progreso se guarda solo en tu navegador. No se envía nada a ningún servidor
 ## Respuestas del banco
 
 Respuestas del banco en PDF: [Banco_ICO_2025_Respuestas.pdf](Banco_ICO_2025_Respuestas.pdf)
-
-## Publicarlo en GitHub Pages
-
-1. En GitHub, crea un repositorio nuevo y público, por ejemplo `archipielago-ico`.
-2. Sube `index.html` (y este `README.md`) con **Add file > Upload files** y confirma con **Commit changes**.
-3. Ve a **Settings > Pages**. En **Build and deployment**, elige **Deploy from a branch**, rama `main` y carpeta `/ (root)`, y guarda.
-4. Espera uno o dos minutos. El juego queda en `https://cris15981735.github.io/archipielago-ico/`.
