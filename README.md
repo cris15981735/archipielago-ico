@@ -6,6 +6,8 @@ Material de práctica para el examen de licenciatura de Ingeniería Comercial (b
 
 > 💻 Este repositorio está hecho para verse en un computador, no en el celular.
 
+¿Te sirvió? Deja una estrella con el botón **Star**, arriba en esta página: ayuda a que otros estudiantes lo encuentren.
+
 ## Contenido
 
 | | Qué es | Enlace |
